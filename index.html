@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dennis Tabbert – Softwareentwickler für IAM &amp; KI-gestützte Entwicklung</title>
+    <meta
+      name="description"
+      content="Profil von Dennis Tabbert – Softwareentwickler für Identitäts- und Berechtigungsmanagement (SailPoint IdentityIQ, Java, Linux, IT-Sicherheit) und KI-gestützte Softwareentwicklung."
+    />
+    <meta property="og:title" content="Dennis Tabbert – Softwareentwickler für IAM" />
+    <meta
+      property="og:description"
+      content="Identity &amp; Access Management, Java, Linux, IT-Sicherheit und moderne KI-gestützte Softwareentwicklung."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tabbert.dev" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f8f7;
+        --surface: #ffffff;
+        --ink: #1a2421;
+        --ink-muted: #4b5b56;
+        --ink-soft: #6d7c77;
+        --accent: #165b4c;
+        --accent-dark: #0f4438;
+        --accent-soft: #eaf3f0;
+        --border: #dfe6e3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .top-bar {
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-dark), var(--accent), #2b7a68);
+      }
+
+      .container {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 4rem;
+      }
+
+      header {
+        padding-bottom: 2.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Lora", Georgia, "Times New Roman", serif;
+        font-size: clamp(2.1rem, 4.5vw, 2.8rem);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .role {
+        margin: 0.65rem 0 0;
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .intro {
+        margin: 1.25rem 0 0;
+        max-width: 66ch;
+        color: var(--ink-muted);
+        font-size: 1.02rem;
+      }
+
+      .header-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.58rem 1.05rem;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .btn-primary {
+        background-color: var(--accent);
+        color: #ffffff;
+        border: 1px solid var(--accent);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-dark);
+        border-color: var(--accent-dark);
+      }
+
+      .btn-secondary {
+        background-color: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      section {
+        margin-top: 2.75rem;
+      }
+
+      h2 {
+        margin: 0 0 1.15rem;
+        font-family: "Lora", Georgia, "Times New Roman", serif;
+        font-size: 1.45rem;
+        font-weight: 600;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      h2::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem 1.35rem;
+      }
+
+      .card-label {
+        margin: 0 0 0.45rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+      }
+
+      .card h3 {
+        margin: 0 0 0.45rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 0.94rem;
+        color: var(--ink-muted);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.85rem;
+      }
+
+      .tag {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--accent-dark);
+        background: var(--accent-soft);
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+      }
+
+      .project-meta {
+        display: inline-block;
+        margin-bottom: 0.4rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+      }
+
+      .project-link {
+        display: inline-block;
+        margin-top: 0.85rem;
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .project-link:hover {
+        text-decoration: underline;
+      }
+
+      .qual-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .qual-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 0.9rem 1.35rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .qual-list li:last-child {
+        border-bottom: none;
+      }
+
+      .qual-title {
+        font-weight: 500;
+        color: var(--ink);
+        font-size: 0.95rem;
+      }
+
+      .qual-detail {
+        display: block;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+        margin-top: 0.15rem;
+      }
+
+      .qual-badge {
+        flex-shrink: 0;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+
+      .lang-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .contact-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 12px;
+        padding: 1.5rem 1.6rem;
+      }
+
+      .contact-box p {
+        margin: 0;
+        color: var(--ink-muted);
+        max-width: 64ch;
+      }
+
+      footer {
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+      }
+
+      footer a {
+        color: var(--ink-soft);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 680px) {
+        .container {
+          padding: 2rem 1.1rem 3rem;
+        }
+
+        .grid-2,
+        .lang-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .qual-list li {
+          flex-direction: column;
+          gap: 0.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar" aria-hidden="true"></div>
+
+    <main class="container">
+      <header>
+        <span class="eyebrow">tabbert.dev · Profil &amp; Projekte</span>
+        <h1>Dennis Tabbert</h1>
+        <p class="role">Softwareentwickler für Identitäts- und Berechtigungsmanagement (IAM)</p>
+        <p class="intro">
+          Seit 2011 arbeite ich im Identity and Access Management – von der Java-Weiterentwicklung
+          und Datenbereinigung in SailPoint IdentityIQ bis zum zuverlässigen Betrieb auf
+          Linux-Systemen. Heute verbinde ich diese langjährige Erfahrung gezielt mit moderner,
+          KI-gestützter Softwareentwicklung und eigenen Werkzeugen.
+        </p>
+        <div class="header-links">
+          <a class="btn btn-primary" href="mailto:kontakt@tabbert.dev">kontakt@tabbert.dev</a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/DennisTabbert"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub · DennisTabbert
+          </a>
+        </div>
+      </header>
+
+      <section aria-labelledby="kompetenzen">
+        <h2 id="kompetenzen">Fachliche Schwerpunkte</h2>
+        <div class="grid-2">
+          <article class="card">
+            <p class="card-label">Identity &amp; Access Management</p>
+            <p>
+              Weiterentwicklung, Rollenmodelle, Datenflüsse, Fehleranalyse und Anbindung von
+              Zielsystemen im produktiven Großbetrieb.
+            </p>
+            <div class="tags">
+              <span class="tag">SailPoint IdentityIQ</span>
+              <span class="tag">IBM Tivoli Identity Manager</span>
+              <span class="tag">BMC Control-SA</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card-label">Entwicklung &amp; Skripting</p>
+            <p>
+              Anwendungsentwicklung, Datenbankabfragen und Werkzeuge zur Automatisierung
+              wiederkehrender Aufgaben und Datenabgleiche.
+            </p>
+            <div class="tags">
+              <span class="tag">Java</span>
+              <span class="tag">SQL</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">PHP</span>
+              <span class="tag">Shell / PowerShell / Perl</span>
+              <span class="tag">Python (Grundlagen)</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card-label">KI in der Softwareentwicklung</p>
+            <p>
+              Praxisnahe Nutzung von KI-Werkzeugen im Entwicklungsalltag sowie vertiefte
+              Auseinandersetzung mit Prompt Engineering, Daten-Governance und lokalen Modellen.
+            </p>
+            <div class="tags">
+              <span class="tag">GitHub Copilot</span>
+              <span class="tag">Codex</span>
+              <span class="tag">Google Antigravity</span>
+              <span class="tag">Open WebUI &amp; Docker</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card-label">Betrieb &amp; Werkzeuge</p>
+            <p>
+              Strukturierte Störungsanalyse, Deployments auf Linux-Servern und geordnete
+              Release-Prozesse nach ITIL-Standards.
+            </p>
+            <div class="tags">
+              <span class="tag">Red Hat Linux</span>
+              <span class="tag">Git / GitLab</span>
+              <span class="tag">Bamboo</span>
+              <span class="tag">IntelliJ IDEA</span>
+              <span class="tag">Splunk</span>
+              <span class="tag">Jira</span>
+              <span class="tag">ITIL</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="projekte">
+        <h2 id="projekte">Ausgewählte Projekte</h2>
+        <div class="grid-2">
+          <article class="card">
+            <span class="project-meta">In Entwicklung</span>
+            <h3>Thunderbird-Mail-Folder-Compare</h3>
+            <p>
+              Eigenes Add-on für Mozilla Thunderbird zum strukturierten Vergleichen und
+              Synchronisieren von IMAP-Ordnern – entstanden aus dem praktischen Bedarf nach
+              sauberer E-Mail-Struktur über mehrere Konten hinweg.
+            </p>
+            <a
+              class="project-link"
+              href="https://github.com/DennisTabbert"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Auf GitHub verfolgen &rarr;
+            </a>
+          </article>
+
+          <article class="card">
+            <span class="project-meta">Eigenes Labor</span>
+            <h3>Lokale KI-Testumgebung (Docker)</h3>
+            <p>
+              Betrieb einer selbst gehosteten Umgebung mit Open WebUI in Docker zum datensparsamen
+              Erproben lokaler Sprachmodelle, KI-Agenten und strukturierter Entwicklungs-Workflows.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="qualifikationen">
+        <h2 id="qualifikationen">Qualifikationen &amp; Zertifikate</h2>
+        <ul class="qual-list">
+          <li>
+            <div>
+              <span class="qual-title">Fachinformatiker für Anwendungsentwicklung (IHK)</span>
+              <span class="qual-detail">Berufsausbildung mit Schwerpunkt Java</span>
+            </div>
+            <span class="qual-badge">Abschluss</span>
+          </li>
+          <li>
+            <div>
+              <span class="qual-title">Qualifizierung zum IT-System-Elektroniker</span>
+              <span class="qual-detail">Fundierte Grundlagen in Systemtechnik und IT-Infrastruktur</span>
+            </div>
+            <span class="qual-badge">Qualifizierung</span>
+          </li>
+          <li>
+            <div>
+              <span class="qual-title">TeleTrusT Information Security Professional (T.I.S.P.)</span>
+              <span class="qual-detail">Anerkannte Prüfung im Bereich Informationssicherheit</span>
+            </div>
+            <span class="qual-badge">Prüfung 2021</span>
+          </li>
+          <li>
+            <div>
+              <span class="qual-title">ITIL Foundation Certificate in IT Service Management</span>
+              <span class="qual-detail">Incident-, Problem- und Change-Management im IT-Betrieb</span>
+            </div>
+            <span class="qual-badge">Zertifikat</span>
+          </li>
+          <li>
+            <div>
+              <span class="qual-title">IBM Certified Deployment Professional – Tivoli Identity Manager</span>
+              <span class="qual-detail">Zertifizierte Einführung und Architektur von IAM-Lösungen</span>
+            </div>
+            <span class="qual-badge">Zertifikat</span>
+          </li>
+          <li>
+            <div>
+              <span class="qual-title">Laufende Fachweiterbildungen</span>
+              <span class="qual-detail">
+                SailPoint IdentityIQ (Betrieb &amp; Rollenmodelle), Linux Systemadministration II,
+                Git-Versionsverwaltung sowie Daten &amp; KI, Prompt Engineering und KI-Agenten
+              </span>
+            </div>
+            <span class="qual-badge">Fortlaufend</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sprachen">
+        <h2 id="sprachen">Sprachen</h2>
+        <div class="lang-grid">
+          <div class="card">
+            <p class="card-label">Deutsch</p>
+            <p>Muttersprache</p>
+          </div>
+          <div class="card">
+            <p class="card-label">Englisch</p>
+            <p>Gute Kenntnisse – sicher in technischer Dokumentation und im Berufsalltag</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="kontakt">
+        <h2 id="kontakt">Kontakt &amp; Austausch</h2>
+        <div class="contact-box">
+          <p>
+            Sie möchten sich über Identitäts- und Berechtigungsmanagement, KI-gestützte
+            Softwareentwicklung, eines meiner Projekte oder interessante berufliche Perspektiven
+            in Deutschland austauschen? Ich freue mich über Ihre Nachricht.
+          </p>
+          <div class="header-links">
+            <a class="btn btn-primary" href="mailto:kontakt@tabbert.dev">E-Mail schreiben</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/DennisTabbert"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/DennisTabbert
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>&copy; Dennis Tabbert · tabbert.dev</span>
+        <span>Gehostet über GitHub Pages</span>
+      </footer>
+    </main>
+  </body>
+</html>
