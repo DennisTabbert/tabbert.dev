@@ -15,6 +15,7 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tabbert.dev" />
+    <meta property="og:image" content="https://tabbert.dev/avatar.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,12 +61,80 @@
       .container {
         max-width: 880px;
         margin: 0 auto;
-        padding: 3rem 1.5rem 4rem;
+        padding: 1.5rem 1.5rem 4rem;
+      }
+
+      .lang-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px;
+        border-radius: 5px;
+        border: 2px solid transparent;
+        background: transparent;
+        cursor: pointer;
+        opacity: 0.5;
+        transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .lang-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+
+      .lang-btn.active {
+        opacity: 1;
+        border-color: var(--accent);
+      }
+
+      .lang-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .lang-btn svg {
+        display: block;
+        width: 28px;
+        height: 20px;
+        border-radius: 3px;
+        box-shadow: 0 1px 2px rgba(26, 36, 33, 0.18);
       }
 
       header {
         padding-bottom: 2.25rem;
         border-bottom: 1px solid var(--border);
+      }
+
+      .hero-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2.25rem;
+      }
+
+      .hero-text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .avatar {
+        flex-shrink: 0;
+        width: 136px;
+        height: 136px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center 22%;
+        border: 3px solid #ffffff;
+        box-shadow: 0 0 0 1px var(--border), 0 8px 24px rgba(26, 36, 33, 0.08);
+        background: var(--accent-soft);
       }
 
       .eyebrow {
@@ -100,7 +169,7 @@
 
       .intro {
         margin: 1.25rem 0 0;
-        max-width: 66ch;
+        max-width: 64ch;
         color: var(--ink-muted);
         font-size: 1.02rem;
       }
@@ -331,7 +400,27 @@
 
       @media (max-width: 680px) {
         .container {
-          padding: 2rem 1.1rem 3rem;
+          padding: 1.25rem 1.1rem 3rem;
+        }
+
+        .lang-bar {
+          margin-bottom: 1rem;
+        }
+
+        .hero-row {
+          flex-direction: column-reverse;
+          align-items: center;
+          text-align: center;
+          gap: 1.25rem;
+        }
+
+        .avatar {
+          width: 120px;
+          height: 120px;
+        }
+
+        .header-links {
+          justify-content: center;
         }
 
         .grid-2,
@@ -350,50 +439,101 @@
     <div class="top-bar" aria-hidden="true"></div>
 
     <main class="container">
+      <nav class="lang-bar" aria-label="Sprachauswahl / Language selection">
+        <button
+          type="button"
+          class="lang-btn active"
+          data-lang="de"
+          aria-label="Deutsch"
+          aria-pressed="true"
+          title="Deutsch"
+        >
+          <svg viewBox="0 0 28 20" aria-hidden="true">
+            <rect width="28" height="6.67" y="0" fill="#1a1a1a" />
+            <rect width="28" height="6.67" y="6.67" fill="#dd0000" />
+            <rect width="28" height="6.67" y="13.33" fill="#ffce00" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          data-lang="en"
+          aria-label="English"
+          aria-pressed="false"
+          title="English"
+        >
+          <svg viewBox="0 0 28 20" aria-hidden="true">
+            <rect width="28" height="20" fill="#012169" />
+            <path d="M0,0 L28,20 M28,0 L0,20" stroke="#ffffff" stroke-width="3.6" />
+            <path d="M0,0 L28,20 M28,0 L0,20" stroke="#c8102e" stroke-width="1.8" />
+            <path d="M14,0 V20 M0,10 H28" stroke="#ffffff" stroke-width="6" />
+            <path d="M14,0 V20 M0,10 H28" stroke="#c8102e" stroke-width="3.2" />
+          </svg>
+        </button>
+      </nav>
+
       <header>
-        <span class="eyebrow">tabbert.dev · Profil &amp; Projekte</span>
-        <h1>Dennis Tabbert</h1>
-        <p class="role">Softwareentwickler für Identitäts- und Berechtigungsmanagement (IAM)</p>
-        <p class="intro">
-          Seit 2011 arbeite ich im Identity and Access Management – von der Java-Weiterentwicklung
-          und Datenbereinigung in SailPoint IdentityIQ bis zum zuverlässigen Betrieb auf
-          Linux-Systemen. Heute verbinde ich diese langjährige Erfahrung gezielt mit moderner,
-          KI-gestützter Softwareentwicklung und eigenen Werkzeugen.
-        </p>
-        <div class="header-links">
-          <a class="btn btn-primary" href="mailto:kontakt@tabbert.dev">kontakt@tabbert.dev</a>
-          <a
-            class="btn btn-secondary"
-            href="https://github.com/DennisTabbert"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub · DennisTabbert
-          </a>
+        <div class="hero-row">
+          <div class="hero-text">
+            <span class="eyebrow" data-i18n="eyebrow">tabbert.dev · Profil &amp; Projekte</span>
+            <h1>Dennis Tabbert</h1>
+            <p class="role" data-i18n="role">
+              Softwareentwickler für Identitäts- und Berechtigungsmanagement (IAM)
+            </p>
+            <p class="intro" data-i18n="intro">
+              Seit 2011 arbeite ich im Identity and Access Management – von der
+              Java-Weiterentwicklung und Datenbereinigung in SailPoint IdentityIQ bis zum
+              zuverlässigen Betrieb auf Linux-Systemen. Heute verbinde ich diese langjährige
+              Erfahrung gezielt mit moderner, KI-gestützter Softwareentwicklung und eigenen
+              Werkzeugen.
+            </p>
+            <div class="header-links">
+              <a class="btn btn-primary" href="mailto:dennis@tabbert.dev">dennis@tabbert.dev</a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/DennisTabbert"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub · DennisTabbert
+              </a>
+            </div>
+          </div>
+          <img
+            class="avatar"
+            src="avatar.jpg"
+            alt="Porträt von Dennis Tabbert"
+            width="136"
+            height="136"
+          />
         </div>
       </header>
 
       <section aria-labelledby="kompetenzen">
-        <h2 id="kompetenzen">Fachliche Schwerpunkte</h2>
+        <h2 id="kompetenzen" data-i18n="skillsHeading">Fachliche Schwerpunkte</h2>
         <div class="grid-2">
           <article class="card">
-            <p class="card-label">Identity &amp; Access Management</p>
-            <p>
-              Weiterentwicklung, Rollenmodelle, Datenflüsse, Fehleranalyse und Anbindung von
-              Zielsystemen im produktiven Großbetrieb.
+            <p class="card-label" data-i18n="skillIamLabel">Identity &amp; Access Management</p>
+            <p data-i18n="skillIamDesc">
+              Weiterentwicklung, Rollenmodelle, Onboarding- und Berechtigungsprozesse,
+              Datenflüsse, Fehleranalyse sowie Anbindung von Zielsystemen im produktiven
+              Großbetrieb.
             </p>
             <div class="tags">
               <span class="tag">SailPoint IdentityIQ</span>
               <span class="tag">IBM Tivoli Identity Manager</span>
               <span class="tag">BMC Control-SA</span>
+              <span class="tag" data-i18n="tagRoleModels">Rollenmodelle</span>
+              <span class="tag" data-i18n="tagOnboarding">Onboarding &amp; Berechtigungen</span>
+              <span class="tag" data-i18n="tagTargetSystems">Zielsystemanbindung</span>
             </div>
           </article>
 
           <article class="card">
-            <p class="card-label">Entwicklung &amp; Skripting</p>
-            <p>
-              Anwendungsentwicklung, Datenbankabfragen und Werkzeuge zur Automatisierung
-              wiederkehrender Aufgaben und Datenabgleiche.
+            <p class="card-label" data-i18n="skillDevLabel">Entwicklung &amp; Skripting</p>
+            <p data-i18n="skillDevDesc">
+              Anwendungsentwicklung, Datenbankabfragen, Debugging und Wartung sowie Werkzeuge zur
+              Automatisierung wiederkehrender Aufgaben und Datenabgleiche.
             </p>
             <div class="tags">
               <span class="tag">Java</span>
@@ -402,13 +542,15 @@
               <span class="tag">HTML / CSS</span>
               <span class="tag">PHP</span>
               <span class="tag">Shell / PowerShell / Perl</span>
-              <span class="tag">Python (Grundlagen)</span>
+              <span class="tag" data-i18n="tagPython">Python (Grundlagen)</span>
+              <span class="tag">Open Source</span>
+              <span class="tag" data-i18n="tagDebugging">Debugging &amp; Wartung</span>
             </div>
           </article>
 
           <article class="card">
-            <p class="card-label">KI in der Softwareentwicklung</p>
-            <p>
+            <p class="card-label" data-i18n="skillAiLabel">KI in der Softwareentwicklung</p>
+            <p data-i18n="skillAiDesc">
               Praxisnahe Nutzung von KI-Werkzeugen im Entwicklungsalltag sowie vertiefte
               Auseinandersetzung mit Prompt Engineering, Daten-Governance und lokalen Modellen.
             </p>
@@ -416,36 +558,44 @@
               <span class="tag">GitHub Copilot</span>
               <span class="tag">Codex</span>
               <span class="tag">Google Antigravity</span>
-              <span class="tag">Open WebUI &amp; Docker</span>
+              <span class="tag">Prompt Engineering</span>
+              <span class="tag" data-i18n="tagDataGov">Daten-Governance</span>
+              <span class="tag" data-i18n="tagOpenWebUi">Open WebUI &amp; Docker</span>
             </div>
           </article>
 
           <article class="card">
-            <p class="card-label">Betrieb &amp; Werkzeuge</p>
-            <p>
-              Strukturierte Störungsanalyse, Deployments auf Linux-Servern und geordnete
-              Release-Prozesse nach ITIL-Standards.
+            <p class="card-label" data-i18n="skillOpsLabel">Betrieb, Plattformen &amp; Werkzeuge</p>
+            <p data-i18n="skillOpsDesc">
+              Strukturierte Störungs- und Ursachenanalyse, Deployments auf Linux-Servern und
+              geordnete Release-Prozesse nach ITIL- und DevOps-Grundsätzen.
             </p>
             <div class="tags">
               <span class="tag">Red Hat Linux</span>
-              <span class="tag">Git / GitLab</span>
-              <span class="tag">Bamboo</span>
+              <span class="tag">Apache Tomcat</span>
+              <span class="tag">IBM WebSphere</span>
+              <span class="tag">IBM Db2</span>
+              <span class="tag">Git / GitLab / SVN</span>
+              <span class="tag">Bamboo (CI/CD)</span>
               <span class="tag">IntelliJ IDEA</span>
               <span class="tag">Splunk</span>
               <span class="tag">Jira</span>
               <span class="tag">ITIL</span>
+              <span class="tag">DevOps</span>
+              <span class="tag">Kanban</span>
+              <span class="tag" data-i18n="tagRca">Fehler-Ursachen-Analyse</span>
             </div>
           </article>
         </div>
       </section>
 
       <section aria-labelledby="projekte">
-        <h2 id="projekte">Ausgewählte Projekte</h2>
+        <h2 id="projekte" data-i18n="projectsHeading">Ausgewählte Projekte</h2>
         <div class="grid-2">
           <article class="card">
-            <span class="project-meta">In Entwicklung</span>
+            <span class="project-meta" data-i18n="proj1Meta">In Entwicklung</span>
             <h3>Thunderbird-Mail-Folder-Compare</h3>
-            <p>
+            <p data-i18n="proj1Desc">
               Eigenes Add-on für Mozilla Thunderbird zum strukturierten Vergleichen und
               Synchronisieren von IMAP-Ordnern – entstanden aus dem praktischen Bedarf nach
               sauberer E-Mail-Struktur über mehrere Konten hinweg.
@@ -455,15 +605,16 @@
               href="https://github.com/DennisTabbert"
               target="_blank"
               rel="noopener noreferrer"
+              data-i18n="proj1Link"
             >
               Auf GitHub verfolgen &rarr;
             </a>
           </article>
 
           <article class="card">
-            <span class="project-meta">Eigenes Labor</span>
-            <h3>Lokale KI-Testumgebung (Docker)</h3>
-            <p>
+            <span class="project-meta" data-i18n="proj2Meta">Eigenes Labor</span>
+            <h3 data-i18n="proj2Title">Lokale KI-Testumgebung (Docker)</h3>
+            <p data-i18n="proj2Desc">
               Betrieb einer selbst gehosteten Umgebung mit Open WebUI in Docker zum datensparsamen
               Erproben lokaler Sprachmodelle, KI-Agenten und strukturierter Entwicklungs-Workflows.
             </p>
@@ -472,80 +623,100 @@
       </section>
 
       <section aria-labelledby="qualifikationen">
-        <h2 id="qualifikationen">Qualifikationen &amp; Zertifikate</h2>
+        <h2 id="qualifikationen" data-i18n="qualHeading">Qualifikationen &amp; Zertifikate</h2>
         <ul class="qual-list">
           <li>
             <div>
-              <span class="qual-title">Fachinformatiker für Anwendungsentwicklung (IHK)</span>
-              <span class="qual-detail">Berufsausbildung mit Schwerpunkt Java</span>
+              <span class="qual-title" data-i18n="q1Title">
+                Fachinformatiker für Anwendungsentwicklung (IHK)
+              </span>
+              <span class="qual-detail" data-i18n="q1Detail">
+                Berufsausbildung mit Schwerpunkt Java
+              </span>
             </div>
-            <span class="qual-badge">Abschluss</span>
+            <span class="qual-badge" data-i18n="q1Badge">Abschluss</span>
           </li>
           <li>
             <div>
-              <span class="qual-title">Qualifizierung zum IT-System-Elektroniker</span>
-              <span class="qual-detail">Fundierte Grundlagen in Systemtechnik und IT-Infrastruktur</span>
+              <span class="qual-title" data-i18n="q2Title">
+                Qualifizierung zum IT-System-Elektroniker
+              </span>
+              <span class="qual-detail" data-i18n="q2Detail">
+                Fundierte Grundlagen in Systemtechnik und IT-Infrastruktur
+              </span>
             </div>
-            <span class="qual-badge">Qualifizierung</span>
+            <span class="qual-badge" data-i18n="q2Badge">Qualifizierung</span>
           </li>
           <li>
             <div>
               <span class="qual-title">TeleTrusT Information Security Professional (T.I.S.P.)</span>
-              <span class="qual-detail">Anerkannte Prüfung im Bereich Informationssicherheit</span>
+              <span class="qual-detail" data-i18n="q3Detail">
+                Anerkannte Prüfung im Bereich Informationssicherheit
+              </span>
             </div>
-            <span class="qual-badge">Prüfung 2021</span>
+            <span class="qual-badge" data-i18n="q3Badge">Prüfung 2021</span>
           </li>
           <li>
             <div>
               <span class="qual-title">ITIL Foundation Certificate in IT Service Management</span>
-              <span class="qual-detail">Incident-, Problem- und Change-Management im IT-Betrieb</span>
+              <span class="qual-detail" data-i18n="q4Detail">
+                Incident-, Problem- und Change-Management im IT-Betrieb
+              </span>
             </div>
-            <span class="qual-badge">Zertifikat</span>
+            <span class="qual-badge" data-i18n="q4Badge">Zertifikat</span>
           </li>
           <li>
             <div>
-              <span class="qual-title">IBM Certified Deployment Professional – Tivoli Identity Manager</span>
-              <span class="qual-detail">Zertifizierte Einführung und Architektur von IAM-Lösungen</span>
+              <span class="qual-title">
+                IBM Certified Deployment Professional – Tivoli Identity Manager
+              </span>
+              <span class="qual-detail" data-i18n="q5Detail">
+                Zertifizierte Einführung und Architektur von IAM-Lösungen
+              </span>
             </div>
-            <span class="qual-badge">Zertifikat</span>
+            <span class="qual-badge" data-i18n="q5Badge">Zertifikat</span>
           </li>
           <li>
             <div>
-              <span class="qual-title">Laufende Fachweiterbildungen</span>
-              <span class="qual-detail">
+              <span class="qual-title" data-i18n="q6Title">Laufende Fachweiterbildungen</span>
+              <span class="qual-detail" data-i18n="q6Detail">
                 SailPoint IdentityIQ (Betrieb &amp; Rollenmodelle), Linux Systemadministration II,
                 Git-Versionsverwaltung sowie Daten &amp; KI, Prompt Engineering und KI-Agenten
               </span>
             </div>
-            <span class="qual-badge">Fortlaufend</span>
+            <span class="qual-badge" data-i18n="q6Badge">Fortlaufend</span>
           </li>
         </ul>
       </section>
 
       <section aria-labelledby="sprachen">
-        <h2 id="sprachen">Sprachen</h2>
+        <h2 id="sprachen" data-i18n="langHeading">Sprachen</h2>
         <div class="lang-grid">
           <div class="card">
-            <p class="card-label">Deutsch</p>
-            <p>Muttersprache</p>
+            <p class="card-label" data-i18n="langDeLabel">Deutsch</p>
+            <p data-i18n="langDeDesc">Muttersprache</p>
           </div>
           <div class="card">
-            <p class="card-label">Englisch</p>
-            <p>Gute Kenntnisse – sicher in technischer Dokumentation und im Berufsalltag</p>
+            <p class="card-label" data-i18n="langEnLabel">Englisch</p>
+            <p data-i18n="langEnDesc">
+              Gute Kenntnisse – sicher in technischer Dokumentation und im Berufsalltag
+            </p>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="kontakt">
-        <h2 id="kontakt">Kontakt &amp; Austausch</h2>
+        <h2 id="kontakt" data-i18n="contactHeading">Kontakt &amp; Austausch</h2>
         <div class="contact-box">
-          <p>
+          <p data-i18n="contactDesc">
             Sie möchten sich über Identitäts- und Berechtigungsmanagement, KI-gestützte
             Softwareentwicklung, eines meiner Projekte oder interessante berufliche Perspektiven
             in Deutschland austauschen? Ich freue mich über Ihre Nachricht.
           </p>
           <div class="header-links">
-            <a class="btn btn-primary" href="mailto:kontakt@tabbert.dev">E-Mail schreiben</a>
+            <a class="btn btn-primary" href="mailto:dennis@tabbert.dev" data-i18n="contactCta">
+              E-Mail schreiben
+            </a>
             <a
               class="btn btn-secondary"
               href="https://github.com/DennisTabbert"
@@ -560,8 +731,191 @@
 
       <footer>
         <span>&copy; Dennis Tabbert · tabbert.dev</span>
-        <span>Gehostet über GitHub Pages</span>
+        <span data-i18n="footerHost">Gehostet über GitHub Pages</span>
       </footer>
     </main>
+
+    <script>
+      (function () {
+        var translations = {
+          de: {
+            docTitle: "Dennis Tabbert – Softwareentwickler für IAM & KI-gestützte Entwicklung",
+            eyebrow: "tabbert.dev · Profil & Projekte",
+            role: "Softwareentwickler für Identitäts- und Berechtigungsmanagement (IAM)",
+            intro:
+              "Seit 2011 arbeite ich im Identity and Access Management – von der Java-Weiterentwicklung und Datenbereinigung in SailPoint IdentityIQ bis zum zuverlässigen Betrieb auf Linux-Systemen. Heute verbinde ich diese langjährige Erfahrung gezielt mit moderner, KI-gestützter Softwareentwicklung und eigenen Werkzeugen.",
+            avatarAlt: "Porträt von Dennis Tabbert",
+            skillsHeading: "Fachliche Schwerpunkte",
+            skillIamLabel: "Identity & Access Management",
+            skillIamDesc:
+              "Weiterentwicklung, Rollenmodelle, Onboarding- und Berechtigungsprozesse, Datenflüsse, Fehleranalyse sowie Anbindung von Zielsystemen im produktiven Großbetrieb.",
+            tagRoleModels: "Rollenmodelle",
+            tagOnboarding: "Onboarding & Berechtigungen",
+            tagTargetSystems: "Zielsystemanbindung",
+            skillDevLabel: "Entwicklung & Skripting",
+            skillDevDesc:
+              "Anwendungsentwicklung, Datenbankabfragen, Debugging und Wartung sowie Werkzeuge zur Automatisierung wiederkehrender Aufgaben und Datenabgleiche.",
+            tagPython: "Python (Grundlagen)",
+            tagDebugging: "Debugging & Wartung",
+            skillAiLabel: "KI in der Softwareentwicklung",
+            skillAiDesc:
+              "Praxisnahe Nutzung von KI-Werkzeugen im Entwicklungsalltag sowie vertiefte Auseinandersetzung mit Prompt Engineering, Daten-Governance und lokalen Modellen.",
+            tagDataGov: "Daten-Governance",
+            tagOpenWebUi: "Open WebUI & Docker",
+            skillOpsLabel: "Betrieb, Plattformen & Werkzeuge",
+            skillOpsDesc:
+              "Strukturierte Störungs- und Ursachenanalyse, Deployments auf Linux-Servern und geordnete Release-Prozesse nach ITIL- und DevOps-Grundsätzen.",
+            tagRca: "Fehler-Ursachen-Analyse",
+            projectsHeading: "Ausgewählte Projekte",
+            proj1Meta: "In Entwicklung",
+            proj1Desc:
+              "Eigenes Add-on für Mozilla Thunderbird zum strukturierten Vergleichen und Synchronisieren von IMAP-Ordnern – entstanden aus dem praktischen Bedarf nach sauberer E-Mail-Struktur über mehrere Konten hinweg.",
+            proj1Link: "Auf GitHub verfolgen →",
+            proj2Meta: "Eigenes Labor",
+            proj2Title: "Lokale KI-Testumgebung (Docker)",
+            proj2Desc:
+              "Betrieb einer selbst gehosteten Umgebung mit Open WebUI in Docker zum datensparsamen Erproben lokaler Sprachmodelle, KI-Agenten und strukturierter Entwicklungs-Workflows.",
+            qualHeading: "Qualifikationen & Zertifikate",
+            q1Title: "Fachinformatiker für Anwendungsentwicklung (IHK)",
+            q1Detail: "Berufsausbildung mit Schwerpunkt Java",
+            q1Badge: "Abschluss",
+            q2Title: "Qualifizierung zum IT-System-Elektroniker",
+            q2Detail: "Fundierte Grundlagen in Systemtechnik und IT-Infrastruktur",
+            q2Badge: "Qualifizierung",
+            q3Detail: "Anerkannte Prüfung im Bereich Informationssicherheit",
+            q3Badge: "Prüfung 2021",
+            q4Detail: "Incident-, Problem- und Change-Management im IT-Betrieb",
+            q4Badge: "Zertifikat",
+            q5Detail: "Zertifizierte Einführung und Architektur von IAM-Lösungen",
+            q5Badge: "Zertifikat",
+            q6Title: "Laufende Fachweiterbildungen",
+            q6Detail:
+              "SailPoint IdentityIQ (Betrieb & Rollenmodelle), Linux Systemadministration II, Git-Versionsverwaltung sowie Daten & KI, Prompt Engineering und KI-Agenten",
+            q6Badge: "Fortlaufend",
+            langHeading: "Sprachen",
+            langDeLabel: "Deutsch",
+            langDeDesc: "Muttersprache",
+            langEnLabel: "Englisch",
+            langEnDesc:
+              "Gute Kenntnisse – sicher in technischer Dokumentation und im Berufsalltag",
+            contactHeading: "Kontakt & Austausch",
+            contactDesc:
+              "Sie möchten sich über Identitäts- und Berechtigungsmanagement, KI-gestützte Softwareentwicklung, eines meiner Projekte oder interessante berufliche Perspektiven in Deutschland austauschen? Ich freue mich über Ihre Nachricht.",
+            contactCta: "E-Mail schreiben",
+            footerHost: "Gehostet über GitHub Pages",
+          },
+          en: {
+            docTitle: "Dennis Tabbert – Software Developer for IAM & AI-Assisted Development",
+            eyebrow: "tabbert.dev · Profile & Projects",
+            role: "Software Developer for Identity & Access Management (IAM)",
+            intro:
+              "I have worked in Identity and Access Management since 2011 – from Java development and data quality in SailPoint IdentityIQ to reliable operations on Linux systems. Today, I combine this long-standing experience with modern AI-assisted software engineering and custom tooling.",
+            avatarAlt: "Portrait of Dennis Tabbert",
+            skillsHeading: "Core Expertise",
+            skillIamLabel: "Identity & Access Management",
+            skillIamDesc:
+              "Application development, role modeling, onboarding and access workflows, data flows, troubleshooting, and target system integration in large-scale production environments.",
+            tagRoleModels: "Role Modeling",
+            tagOnboarding: "Onboarding & Access",
+            tagTargetSystems: "Target System Integration",
+            skillDevLabel: "Development & Scripting",
+            skillDevDesc:
+              "Application engineering, database querying, debugging, and maintenance, alongside automation scripts for recurring tasks and data reconciliation.",
+            tagPython: "Python (Basics)",
+            tagDebugging: "Debugging & Maintenance",
+            skillAiLabel: "AI in Software Engineering",
+            skillAiDesc:
+              "Hands-on use of AI developer tools in daily engineering workflows, combined with a strong focus on prompt engineering, data governance, and local LLMs.",
+            tagDataGov: "Data Governance",
+            tagOpenWebUi: "Open WebUI & Docker",
+            skillOpsLabel: "Operations, Platforms & Tooling",
+            skillOpsDesc:
+              "Structured incident and root-cause analysis, Linux server deployments, and reliable release processes aligned with ITIL and DevOps practices.",
+            tagRca: "Root-Cause Analysis",
+            projectsHeading: "Selected Projects",
+            proj1Meta: "In Development",
+            proj1Desc:
+              "A custom Mozilla Thunderbird add-on for comparing and synchronizing IMAP folders – built out of the practical need for clean mail structures across multiple accounts.",
+            proj1Link: "Follow on GitHub →",
+            proj2Meta: "Home Lab",
+            proj2Title: "Local AI Lab (Docker)",
+            proj2Desc:
+              "Self-hosted Open WebUI environment running in Docker for privacy-friendly experimentation with local language models, AI agents, and structured development workflows.",
+            qualHeading: "Qualifications & Certifications",
+            q1Title: "IT Specialist in Application Development (IHK)",
+            q1Detail: "Vocational training with a focus on Java development",
+            q1Badge: "Degree",
+            q2Title: "IT Systems Electronics Qualification",
+            q2Detail: "Solid foundations in systems engineering and IT infrastructure",
+            q2Badge: "Qualification",
+            q3Detail: "Recognized certification exam in information security",
+            q3Badge: "Exam 2021",
+            q4Detail: "Incident, problem, and change management in IT operations",
+            q4Badge: "Certificate",
+            q5Detail: "Certified deployment and architecture of IAM solutions",
+            q5Badge: "Certificate",
+            q6Title: "Ongoing Professional Training",
+            q6Detail:
+              "SailPoint IdentityIQ (operations & role models), Linux System Administration II, Git version control, and Data & AI, Prompt Engineering & AI Agents",
+            q6Badge: "Ongoing",
+            langHeading: "Languages",
+            langDeLabel: "German",
+            langDeDesc: "Native speaker",
+            langEnLabel: "English",
+            langEnDesc:
+              "Good working proficiency – confident with technical documentation and daily work",
+            contactHeading: "Contact & Exchange",
+            contactDesc:
+              "Would you like to connect about Identity & Access Management, AI-assisted software engineering, one of my projects, or interesting career opportunities in Germany? I look forward to hearing from you.",
+            contactCta: "Send an email",
+            footerHost: "Hosted on GitHub Pages",
+          },
+        };
+
+        var buttons = document.querySelectorAll(".lang-btn");
+        var avatar = document.querySelector(".avatar");
+
+        function applyLanguage(lang) {
+          var dict = translations[lang] || translations.de;
+          document.documentElement.lang = lang;
+          document.title = dict.docTitle;
+
+          var nodes = document.querySelectorAll("[data-i18n]");
+          nodes.forEach(function (el) {
+            var key = el.getAttribute("data-i18n");
+            if (dict[key]) {
+              el.textContent = dict[key];
+            }
+          });
+
+          if (avatar && dict.avatarAlt) {
+            avatar.setAttribute("alt", dict.avatarAlt);
+          }
+
+          buttons.forEach(function (btn) {
+            var isActive = btn.getAttribute("data-lang") === lang;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+          });
+
+          try {
+            localStorage.setItem("tabbert_dev_lang", lang);
+          } catch (e) {}
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyLanguage(btn.getAttribute("data-lang"));
+          });
+        });
+
+        try {
+          var saved = localStorage.getItem("tabbert_dev_lang");
+          if (saved === "en" || saved === "de") {
+            applyLanguage(saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>
