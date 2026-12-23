@@ -113,11 +113,12 @@
         border-bottom: 1px solid var(--border);
       }
 
-      .hero-row {
+      .hero-body {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 2.25rem;
+        margin-top: 1.25rem;
       }
 
       .hero-text {
@@ -127,8 +128,8 @@
 
       .avatar {
         flex-shrink: 0;
-        width: 204px;
-        height: 204px;
+        width: 172px;
+        height: 172px;
         border-radius: 50%;
         object-fit: cover;
         object-position: center 22%;
@@ -168,7 +169,7 @@
       }
 
       .intro {
-        margin: 1.25rem 0 0;
+        margin: 0;
         max-width: 64ch;
         color: var(--ink-muted);
         font-size: 1.02rem;
@@ -407,16 +408,19 @@
           margin-bottom: 1rem;
         }
 
-        .hero-row {
+        header {
+          text-align: center;
+        }
+
+        .hero-body {
           flex-direction: column-reverse;
           align-items: center;
-          text-align: center;
           gap: 1.25rem;
         }
 
         .avatar {
-          width: 168px;
-          height: 168px;
+          width: 156px;
+          height: 156px;
         }
 
         .header-links {
@@ -473,13 +477,13 @@
       </nav>
 
       <header>
-        <div class="hero-row">
+        <span class="eyebrow" data-i18n="eyebrow">tabbert.dev · Profil &amp; Projekte</span>
+        <h1>Dennis Tabbert</h1>
+        <p class="role" data-i18n="role">
+          Softwareentwickler für Identitäts- und Berechtigungsmanagement (IAM)
+        </p>
+        <div class="hero-body">
           <div class="hero-text">
-            <span class="eyebrow" data-i18n="eyebrow">tabbert.dev · Profil &amp; Projekte</span>
-            <h1>Dennis Tabbert</h1>
-            <p class="role" data-i18n="role">
-              Softwareentwickler für Identitäts- und Berechtigungsmanagement (IAM)
-            </p>
             <p class="intro" data-i18n="intro">
               Seit 2011 arbeite ich im Identity and Access Management – von der
               Java-Weiterentwicklung und Datenbereinigung in SailPoint IdentityIQ bis zum
@@ -503,8 +507,8 @@
             class="avatar"
             src="avatar.jpg"
             alt="Porträt von Dennis Tabbert"
-            width="204"
-            height="204"
+            width="172"
+            height="172"
           />
         </div>
       </header>
