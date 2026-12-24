@@ -313,6 +313,17 @@
         text-decoration: underline;
       }
 
+      .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.15rem;
+        margin-top: 0.85rem;
+      }
+
+      .project-links .project-link {
+        margin-top: 0;
+      }
+
       .qual-list {
         list-style: none;
         padding: 0;
@@ -604,15 +615,26 @@
               Synchronisieren von IMAP-Ordnern – entstanden aus dem praktischen Bedarf nach
               sauberer E-Mail-Struktur über mehrere Konten hinweg.
             </p>
-            <a
-              class="project-link"
-              href="https://github.com/DennisTabbert/thunderbird-mail-folder-compare"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="proj1Link"
-            >
-              Auf GitHub verfolgen &rarr;
-            </a>
+            <div class="project-links">
+              <a
+                class="project-link"
+                href="https://addons.thunderbird.net/addon/mailfolder-compare/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="proj1AtnLink"
+              >
+                Thunderbird Add-ons &rarr;
+              </a>
+              <a
+                class="project-link"
+                href="https://github.com/DennisTabbert/thunderbird-mail-folder-compare"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="proj1Link"
+              >
+                Auf GitHub ansehen &rarr;
+              </a>
+            </div>
           </article>
 
           <article class="card">
@@ -775,7 +797,8 @@
             proj1Meta: "Veröffentlicht · v1.0.0",
             proj1Desc:
               "Eigenes Add-on für Mozilla Thunderbird zum strukturierten Vergleichen und Synchronisieren von IMAP-Ordnern – entstanden aus dem praktischen Bedarf nach sauberer E-Mail-Struktur über mehrere Konten hinweg.",
-            proj1Link: "Auf GitHub verfolgen →",
+            proj1AtnLink: "Thunderbird Add-ons →",
+            proj1Link: "Auf GitHub ansehen →",
             proj2Meta: "Eigenes Labor",
             proj2Title: "Lokale KI-Testumgebung (Docker)",
             proj2Desc:
@@ -841,7 +864,8 @@
             proj1Meta: "Released · v1.0.0",
             proj1Desc:
               "A custom Mozilla Thunderbird add-on for comparing and synchronizing IMAP folders – built out of the practical need for clean mail structures across multiple accounts.",
-            proj1Link: "Follow on GitHub →",
+            proj1AtnLink: "Thunderbird Add-ons →",
+            proj1Link: "View on GitHub →",
             proj2Meta: "Home Lab",
             proj2Title: "Local AI Lab (Docker)",
             proj2Desc:
